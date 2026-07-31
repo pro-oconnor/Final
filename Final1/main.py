@@ -1,21 +1,10 @@
-import sys
-from PyQt6.QtWidgets import QApplication
-from gui import BankGUI
-from logic import BankLogic
-from data import load_accounts
+from logic import *
 
-
-def main() -> None:
-    app = QApplication(sys.argv)
-
-    accounts = load_accounts()
-    logic = BankLogic(accounts)
-
-    window = BankGUI(logic)
+def main():
+    application = QApplication([])
+    window = Logic()
     window.show()
+    application.exec()
 
-    sys.exit(app.exec())
-
-
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+        main ()
